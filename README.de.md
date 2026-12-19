@@ -2,6 +2,10 @@
 
 © 2026 [ARMIX Labs](https://armixlabs.com/). Xcode 16 oder neuer. Keine externen Pakete im iOS-Projekt.
 
+| Anmeldung | Fotochat | Sprachnachricht |
+| :---: | :---: | :---: |
+| [<img src="docs/screenshots/login.webp" width="245" alt="Server und Token mit optionalem iOS-Schlüsselbund">](docs/screenshots/login.webp) | [<img src="docs/screenshots/thinking.webp" width="245" alt="Nod beschreibt ein Foto und zeigt den Arbeitsstatus">](docs/screenshots/thinking.webp) | [<img src="docs/screenshots/working-audio.webp" width="245" alt="Nod verarbeitet eine M4A-Sprachnachricht">](docs/screenshots/working-audio.webp) |
+
 ## Erster Start mit der endgültigen Bundle-ID
 
 iOS behandelt diese Version als eigene App. Server, Token und Einstellungen aus der Testinstallation werden nicht automatisch übernommen. Gib die HTTPS-Basisadresse einmal neu ein. Gültige Adressen bleiben auch ohne Anmeldung lokal gespeichert. Das Leeren des Felds entfernt die Adresse. Der Token bleibt optional im Schlüsselbund und kann vor dem Leeren über „Gespeicherten Token löschen“ entfernt werden. Die Teilen-Erweiterung hat einen getrennten Speicher. Bei aktivierter Push-Option muss das Gerät für die neue App registriert werden.

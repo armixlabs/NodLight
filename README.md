@@ -10,6 +10,10 @@ NodLight is an independent SwiftUI client by [ARMIX Labs](https://armixlabs.com/
 
 **iOS 17+ · English and German · Light and dark themes**
 
+| Sign in | Photo chat | Voice message |
+| :---: | :---: | :---: |
+| [<img src="docs/screenshots/login.webp" width="245" alt="Server sign-in with optional iOS Keychain storage">](docs/screenshots/login.webp) | [<img src="docs/screenshots/thinking.webp" width="245" alt="Photo description and live activity indicator">](docs/screenshots/thinking.webp) | [<img src="docs/screenshots/working-audio.webp" width="245" alt="Nod processing an M4A voice message">](docs/screenshots/working-audio.webp) |
+
 ## From a photo to a spoken reply
 
 1. **Ask about a photo.** Tap **+**, choose a photo and ask “What do you see in this picture?” The attachment appears alongside your question. An activity indicator shows when Nod is working.
