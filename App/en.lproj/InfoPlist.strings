@@ -1,0 +1,5 @@
+"NSCameraUsageDescription" = "NodLight uses the camera to take a photo for a chat attachment.";
+
+"NSFaceIDUsageDescription" = "Unlock NodLight and confirm actions.";
+"NSMicrophoneUsageDescription" = "Record a voice message to send to Nod.";
+"NSHumanReadableCopyright" = "© 2026 ARMIX Labs";
