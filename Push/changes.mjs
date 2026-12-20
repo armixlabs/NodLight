@@ -1,15 +1,41 @@
+import {createHash} from 'node:crypto'
+const hash = value => createHash('sha256').update(value).digest('hex')
+const closed = new Set(['done','failed','cancelled'])
 export function snapshot(messages, tasks) {
   if (!Array.isArray(messages) || !Array.isArray(tasks)) throw Error('Invalid response')
-  return {
-    approvals: new Set(messages.filter(m => m.approval?.state === 'pending').map(m => m.approval.id)),
-    jobs: new Map(tasks.map(t => [t.id, t.status]))
-  }
+  const reviews = messages.filter(m => m.approval?.state === 'pending')
+    .map(m => hash(m.approval.id || m.id))
+  const jobs = Object.fromEntries(tasks.map(t => {
+    if (!t.id || typeof t.status !== 'string') throw Error('Invalid task')
+    return [hash(t.id), t.status]
+  }))
+  return {reviews, jobs}
 }
+
 export function changes(previous, current) {
-  if (!previous) return []
-  const result = []
-  if ([...current.approvals].some(id => !previous.approvals.has(id))) result.push('review')
-  const closed = new Set(['done', 'cancelled', 'failed'])
-  if ([...current.jobs].some(([id, status]) => closed.has(status) && previous.jobs.has(id) && !closed.has(previous.jobs.get(id)))) result.push('task')
-  return result
+  const events = []
+  if (current.reviews.some(id => !previous?.reviews.includes(id))) events.push('review')
+  for (const [id,status] of Object.entries(current.jobs)) {
+    if (previous?.jobs[id] === status) continue
+    if (status === 'needs_you') events.push('input')
+    if (previous && closed.has(status)) events.push(status === 'done' ? 'task' : 'ended')
+  }
+  return [...new Set(events)]
+}
+
+// Persist pending categories before sending, acknowledge each independently.
+export async function deliver(state, current, save, send) {
+  const pending = new Set([...state.pending, ...changes(state.previous, current)])
+  if (!current.reviews.length) pending.delete('review')
+  if (!Object.values(current.jobs).includes('needs_you')) pending.delete('input')
+  state.previous = current
+  state.pending = [...pending]
+  save(state)
+  for (const kind of pending) {
+    try { await send(kind) }
+    catch { continue }
+    state.pending = state.pending.filter(item => item !== kind)
+    save(state)
+  }
+  return state.pending.length === 0
 }

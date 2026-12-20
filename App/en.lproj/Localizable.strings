@@ -1,2 +1,5 @@
 "TASK_ENDED" = "Task ended.";
 "REVIEW_READY" = "Approval requested.";
+"TASK_DONE" = "Task completed.";
+"INPUT_READY" = "Nod needs your input.";
+"PUSH_TEST" = "Test successful.";

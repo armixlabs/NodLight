@@ -1,2 +1,5 @@
 "TASK_ENDED" = "Aufgabe beendet.";
 "REVIEW_READY" = "Freigabe angefordert.";
+"TASK_DONE" = "Aufgabe abgeschlossen.";
+"INPUT_READY" = "Nod hat eine Rückfrage.";
+"PUSH_TEST" = "Test erfolgreich.";
